@@ -83,6 +83,15 @@ export default function Navbar() {
                   <polyline points="22,6 12,13 2,6"></polyline>
                 </svg>
               </a>
+              {/* Buy Me a Coffee */}
+              <a href="https://buymeacoffee.com/revanshu" target="_blank" rel="noopener noreferrer" className="text-[#9a9a9a] hover:text-white transition-colors" aria-label="Buy Me a Coffee" title="Buy Me a Coffee">
+                <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                  <line strokeLinecap="round" x1="6" y1="1" x2="6" y2="4" />
+                  <line strokeLinecap="round" x1="10" y1="1" x2="10" y2="4" />
+                  <line strokeLinecap="round" x1="14" y1="1" x2="14" y2="4" />
+                </svg>
+              </a>
             </div>
             
             {/* Resume Button - redirects to resume page */}
@@ -113,12 +122,14 @@ export default function Navbar() {
             {/* Hamburger Menu Button */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="relative flex md:hidden flex-col justify-center items-center gap-1.5 w-10 h-10 md:w-12 md:h-12 hover:opacity-80 transition-all duration-300"
+              className="group relative flex md:hidden flex-col justify-center items-center w-9 h-9 rounded-lg border border-[#333] bg-[#0d0d0d]/90 hover:border-[#666] hover:bg-[#161616] active:scale-95 transition-all duration-300"
               aria-label="Toggle menu"
             >
-              <span className={`w-5 md:w-6 h-0.5 bg-white rounded-full transition-all duration-300 ${isMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
-              <span className={`w-5 md:w-6 h-0.5 bg-white rounded-full transition-all duration-300 ${isMenuOpen ? 'opacity-0' : ''}`}></span>
-              <span className={`w-5 md:w-6 h-0.5 bg-white rounded-full transition-all duration-300 ${isMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
+              <div className="w-4 flex flex-col gap-[5px]">
+                <span className={`h-[1.5px] bg-[#d9d9d9] group-hover:bg-white rounded-full transition-all duration-300 ${isMenuOpen ? 'w-4 rotate-45 translate-y-[6.5px]' : 'w-4'}`}></span>
+                <span className={`h-[1.5px] bg-[#9a9a9a] group-hover:bg-white rounded-full transition-all duration-300 self-end ${isMenuOpen ? 'w-0 opacity-0' : 'w-2.5'}`}></span>
+                <span className={`h-[1.5px] bg-[#d9d9d9] group-hover:bg-white rounded-full transition-all duration-300 ${isMenuOpen ? 'w-4 -rotate-45 -translate-y-[6.5px]' : 'w-4'}`}></span>
+              </div>
             </button>
           </div>
         </nav>
@@ -199,27 +210,45 @@ export default function Navbar() {
               );
             })}
 
-            {/* Resume Button inside Hamburger Menu */}
-            <Link
-              href="/resume"
-              onClick={() => setIsMenuOpen(false)}
-              className={`btn-resume mt-6 inline-flex items-center gap-2 bg-[#d9d9d9] hover:bg-white text-black font-extrabold text-xs px-6 py-3 rounded-lg active:scale-95 transition-all duration-300 ${isMenuOpen ? 'opacity-100 translate-y-0 delay-400' : 'opacity-0 translate-y-8'} ${pathname === "/resume" ? "ring-2 ring-white shadow-[0_0_15px_rgba(255,255,255,0.4)]" : ""}`}
-            >
-              <span>Resume</span>
-              <svg
-                className="w-3.5 h-3.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2.5}
-                viewBox="0 0 24 24"
+            {/* Resume & Buy Me a Coffee inside Hamburger Menu */}
+            <div className="mt-6 flex flex-col items-center gap-3">
+              <Link
+                href="/resume"
+                onClick={() => setIsMenuOpen(false)}
+                className={`btn-resume inline-flex items-center gap-2 bg-[#d9d9d9] hover:bg-white text-black font-extrabold text-xs px-6 py-3 rounded-lg active:scale-95 transition-all duration-300 ${isMenuOpen ? 'opacity-100 translate-y-0 delay-400' : 'opacity-0 translate-y-8'} ${pathname === "/resume" ? "ring-2 ring-white shadow-[0_0_15px_rgba(255,255,255,0.4)]" : ""}`}
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"
-                />
-              </svg>
-            </Link>
+                <span>Resume</span>
+                <svg
+                  className="w-3.5 h-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2.5}
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"
+                  />
+                </svg>
+              </Link>
+
+              <a
+                href="https://buymeacoffee.com/revanshu"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsMenuOpen(false)}
+                className={`inline-flex items-center gap-2 bg-[#141414] hover:bg-[#1f1f1f] border border-[#333] hover:border-white text-[#e5e5e5] hover:text-white font-semibold text-xs px-5 py-2.5 rounded-lg active:scale-95 transition-all duration-300 ${isMenuOpen ? 'opacity-100 translate-y-0 delay-400' : 'opacity-0 translate-y-8'}`}
+              >
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                  <line strokeLinecap="round" x1="6" y1="1" x2="6" y2="4" />
+                  <line strokeLinecap="round" x1="10" y1="1" x2="10" y2="4" />
+                  <line strokeLinecap="round" x1="14" y1="1" x2="14" y2="4" />
+                </svg>
+                <span>Buy Me a Coffee</span>
+              </a>
+            </div>
           </div>
 
           {/* Bottom Section - Social Icons */}
@@ -290,6 +319,22 @@ export default function Navbar() {
               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                 <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </a>
+
+            {/* Buy Me a Coffee */}
+            <a
+              href="https://buymeacoffee.com/revanshu"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-10 h-10 md:w-11 md:h-11 rounded-lg border border-[#333] bg-[#0d0d0d] hover:bg-white hover:text-black hover:border-white text-[#9a9a9a] flex items-center justify-center transition-all duration-300 active:scale-95"
+              aria-label="Buy Me a Coffee"
+            >
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                <line strokeLinecap="round" x1="6" y1="1" x2="6" y2="4" />
+                <line strokeLinecap="round" x1="10" y1="1" x2="10" y2="4" />
+                <line strokeLinecap="round" x1="14" y1="1" x2="14" y2="4" />
               </svg>
             </a>
           </div>

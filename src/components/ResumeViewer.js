@@ -66,7 +66,7 @@ export default function ResumeViewer() {
           </h1>
 
           <p className="text-[#9a9a9a] text-sm md:text-base max-w-xl">
-            View the verified curriculum vitae of Revanshu — Full Stack Developer & Designer. Preview the document below or download a copy.
+            View the verified curriculum vitae of Revanshu — Product Builder &amp; Full Stack Developer. Preview the document below or download a copy.
           </p>
         </div>
 

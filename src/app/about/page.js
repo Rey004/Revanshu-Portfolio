@@ -1,5 +1,7 @@
 import Navbar from "@/components/Navbar";
 import BackgroundTexture from "@/components/BackgroundTexture";
+import AboutSections from "@/components/AboutSections";
+import GitHubCommits from "@/components/GitHubCommits";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -22,14 +24,14 @@ export default function AboutPage() {
               
               {/* Mobile/Tablet Profile Image */}
               <div className="block lg:hidden my-6">
-                <div className="relative aspect-[3/4] w-full max-w-[280px] sm:max-w-[320px] rounded-2xl overflow-hidden border border-[#4d4d4d] bg-linear-to-b from-[#161616] to-[#0c0c0c] group/img shadow-2xl transition-all duration-500 hover:border-[#6d6d6d] hover:scale-[1.02]">
+                <div className="relative aspect-square w-full max-w-[280px] sm:max-w-[320px] rounded-2xl overflow-hidden border border-[#4d4d4d] bg-linear-to-b from-[#161616] to-[#0c0c0c] group/img shadow-2xl transition-all duration-500 hover:border-[#6d6d6d] hover:scale-[1.02]">
                   <div className="absolute -inset-1 bg-gradient-to-r from-[#d9d9d9]/10 to-transparent blur-xl opacity-50 group-hover/img:opacity-100 transition-opacity duration-700" />
                   <div className="absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-[#555] group-hover/img:border-[#d9d9d9] transition-colors duration-300 z-20" />
                   <div className="absolute top-4 right-4 w-4 h-4 border-t-2 border-r-2 border-[#555] group-hover/img:border-[#d9d9d9] transition-colors duration-300 z-20" />
                   <div className="absolute bottom-4 left-4 w-4 h-4 border-b-2 border-l-2 border-[#555] group-hover/img:border-[#d9d9d9] transition-colors duration-300 z-20" />
                   <div className="absolute bottom-4 right-4 w-4 h-4 border-b-2 border-r-2 border-[#555] group-hover/img:border-[#d9d9d9] transition-colors duration-300 z-20" />
                   <Image
-                    src="/images/profile.webp"
+                    src="/images/profile-pixel.webp"
                     alt="Revanshu Profile Image"
                     fill
                     className="object-cover transition-transform duration-500 group-hover/img:scale-105 z-10"
@@ -39,7 +41,7 @@ export default function AboutPage() {
               </div>
 
               <p className="text-[#b1b1b1] text-base md:text-lg leading-relaxed max-w-xl">
-                A 20-year-old Full Stack Developer and creator based in India. I am always tinkering and trying to build fun things that can wow people. I specialize in bridging the gap between design, technology, and business to build interfaces that feel different.
+                A 20-year-old Product Builder based in India. I design, engineer, and ship real digital products from 0 to live — bridging UI craft, full-stack systems, and AI workflows to build things people actually use.
               </p>
             </div>
 
@@ -206,7 +208,7 @@ export default function AboutPage() {
 
           {/* Right: Profile Image */}
           <div className="lg:col-span-5 pt-8 lg:pt-0 hidden lg:flex justify-center">
-            <div className="relative aspect-[3/4] w-full max-w-sm rounded-2xl overflow-hidden border border-[#4d4d4d] bg-linear-to-b from-[#161616] to-[#0c0c0c] group/img shadow-2xl transition-all duration-500 hover:border-[#6d6d6d] hover:scale-[1.02]">
+            <div className="relative aspect-square w-full max-w-sm rounded-2xl overflow-hidden border border-[#4d4d4d] bg-linear-to-b from-[#161616] to-[#0c0c0c] group/img shadow-2xl transition-all duration-500 hover:border-[#6d6d6d] hover:scale-[1.02]">
               {/* Ambient glow */}
               <div className="absolute -inset-1 bg-gradient-to-r from-[#d9d9d9]/10 to-transparent blur-xl opacity-50 group-hover/img:opacity-100 transition-opacity duration-700" />
               
@@ -218,7 +220,7 @@ export default function AboutPage() {
               
               {/* Image */}
               <Image
-                src="/images/profile.webp"
+                src="/images/profile-pixel.webp"
                 alt="Revanshu Profile Image"
                 fill
                 className="object-cover transition-transform duration-500 group-hover/img:scale-105 z-10"
@@ -233,38 +235,55 @@ export default function AboutPage() {
       <section className="relative z-10 py-16 px-6 md:px-20 lg:px-32">
         <h2 className="text-[#d3d3d3] text-xl md:text-2xl font-semibold mb-8">What I Do</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Web Design */}
-          <div className="p-6 border border-[#4d4d4d] rounded-xl hover:border-[#6d6d6d] transition-colors">
-            <div className="w-12 h-12 bg-[#1a1a1a] rounded-lg flex items-center justify-center mb-4">
-              <svg className="w-6 h-6 text-[#d9d9d9]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-            </div>
-            <h3 className="text-[#d3d3d3] font-semibold mb-2">Web Design</h3>
-            <p className="text-[#9a9a9a] text-sm">UI/UX design, landing pages, and user-focused interfaces.</p>
-          </div>
-
-          {/* Web Development */}
+          {/* Product Engineering */}
           <div className="p-6 border border-[#4d4d4d] rounded-xl hover:border-[#6d6d6d] transition-colors">
             <div className="w-12 h-12 bg-[#1a1a1a] rounded-lg flex items-center justify-center mb-4">
               <svg className="w-6 h-6 text-[#d9d9d9]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
               </svg>
             </div>
-            <h3 className="text-[#d3d3d3] font-semibold mb-2">Web Development</h3>
-            <p className="text-[#9a9a9a] text-sm">Frontend-focused development with modern frameworks.</p>
+            <h3 className="text-[#d3d3d3] font-semibold mb-2">Product Engineering</h3>
+            <p className="text-[#9a9a9a] text-sm">End-to-end full-stack web apps, Chrome extensions, and AI-powered tools shipped to production.</p>
           </div>
 
-          {/* Visual Design */}
+          {/* Product & UI Design */}
           <div className="p-6 border border-[#4d4d4d] rounded-xl hover:border-[#6d6d6d] transition-colors">
             <div className="w-12 h-12 bg-[#1a1a1a] rounded-lg flex items-center justify-center mb-4">
               <svg className="w-6 h-6 text-[#d9d9d9]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
             </div>
-            <h3 className="text-[#d3d3d3] font-semibold mb-2">Visual Design</h3>
-            <p className="text-[#9a9a9a] text-sm">Branding, posters, and visual identity systems.</p>
+            <h3 className="text-[#d3d3d3] font-semibold mb-2">Product &amp; UI Design</h3>
+            <p className="text-[#9a9a9a] text-sm">Clean interfaces, design systems, and user flows built for speed and clarity.</p>
           </div>
+
+          {/* Rapid 0-to-1 Shipping */}
+          <div className="p-6 border border-[#4d4d4d] rounded-xl hover:border-[#6d6d6d] transition-colors">
+            <div className="w-12 h-12 bg-[#1a1a1a] rounded-lg flex items-center justify-center mb-4">
+              <svg className="w-6 h-6 text-[#d9d9d9]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <h3 className="text-[#d3d3d3] font-semibold mb-2">0-to-1 Shipping</h3>
+            <p className="text-[#9a9a9a] text-sm">Turning ideas into live, usable products fast — with real users, feedback loops, and polish.</p>
+          </div>
+        </div>
+      </section>
+
+      <AboutSections />
+
+      {/* Live GitHub Contributions Section */}
+      <section className="relative z-10 py-16 px-6 md:px-20 lg:px-32">
+        <div className="mb-8">
+          <p className="text-[#888] text-xs uppercase tracking-widest mb-2 font-mono">
+            / github-contributions
+          </p>
+          <h2 className="text-[#d3d3d3] text-xl md:text-2xl font-semibold">
+            Contribution Graph
+          </h2>
+        </div>
+        <div className="max-w-4xl">
+          <GitHubCommits />
         </div>
       </section>
 
@@ -309,7 +328,7 @@ export default function AboutPage() {
             Got a project in mind? I&apos;m always open to discussing new ideas and opportunities.
           </p>
           
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             {/* Email Link */}
             <a
               href="mailto:revanshu444@gmail.com"
@@ -320,6 +339,22 @@ export default function AboutPage() {
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                 <polyline points="22,6 12,13 2,6"></polyline>
               </svg>
+            </a>
+
+            {/* Buy Me a Coffee */}
+            <a
+              href="https://buymeacoffee.com/revanshu"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 bg-[#111] hover:bg-[#1a1a1a] border border-[#4d4d4d] hover:border-white text-[#cecece] hover:text-white text-sm font-medium px-5 py-3.5 rounded-lg transition-all duration-300 active:scale-95"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                <line strokeLinecap="round" x1="6" y1="1" x2="6" y2="4" />
+                <line strokeLinecap="round" x1="10" y1="1" x2="10" y2="4" />
+                <line strokeLinecap="round" x1="14" y1="1" x2="14" y2="4" />
+              </svg>
+              <span>Buy Me a Coffee</span>
             </a>
           </div>
         </div>

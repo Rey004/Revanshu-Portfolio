@@ -1,5 +1,91 @@
 export const projects = [
   {
+    id: "uidex",
+    title: "UIDex",
+    subtitle: "UI libraries & design skills, built for humans & AI",
+    category: ["Favourites", "Brand/Products", "Websites"],
+    thumbnail: "/images/projects/uidex/uidex-twitter.webp",
+    images: [
+      "/images/projects/uidex/uidex-twitter.webp",
+      "/images/projects/uidex/uidex-screen.webp"
+    ],
+    roles: ["Product Design", "Full Stack"],
+    tools: ["Next.js", "MongoDB", "MCP SDK", "Tailwind CSS"],
+    timeline: "Ongoing",
+    type: "Product",
+    socials: [
+      { platform: "GitHub", url: "https://github.com/Rey004/UIDex" }
+    ],
+    liveLink: "https://uidex.site",
+
+    problems: `Frontend developers and designers waste hours hunting across scattered blog posts, social threads, and GitHub repos to find the right UI kits, motion engines, or inspiration galleries — while AI coding assistants lack structured, reusable UI/UX craft rules.
+- [[Fragmented Discovery]] across 90+ component libraries, icon sets, and portfolio inspirations
+- [[No AI-Native Index]] for coding agents to query stacks, compare tools, and pull design guidelines
+- [[Account Walls]] on existing bookmarking directories that slow down quick exploration`,
+
+    solutions: `[[UIDex]] unites three connected layers into one calm, searchable digital index for both **humans and AI**:
+## Core Layers
+- **UI Libraries & Inspirations:** Discover [[90+ indexed resources]] across component kits, motion engines, icon packs, and curated portfolio inspirations with side-by-side comparison
+- **Design Skills (SKILL.md):** [[11 reusable instruction packs]] for AI coding assistants with live previews, one-click copy, and .md / .zip bundle downloads
+- **UIDEX MCP Server:** Public Streamable HTTP [[MCP endpoint]] (https://uidex.site/api/mcp) for Cursor, Claude Code, VS Code, Windsurf, and Antigravity
+
+## Architecture & Stack
+| Layer | Technology | Purpose |
+| --- | --- | --- |
+| Framework | [[Next.js 16]] + [[React 19]] | App Router, fast SSR & API routes |
+| Database | [[MongoDB]] | Synced library index & curated metadata |
+| AI Integration | [[@modelcontextprotocol/sdk]] | Public Streamable HTTP MCP server |
+| Local State | [[localStorage]] | Account-free bookmarks & custom folders |`,
+
+    learnings: `## Key Takeaways
+- **Dual-audience design:** Designing one source of truth that serves both visual human browsing and structured [[MCP tool calls]] multiplies product utility
+- **Local-first UX:** Zero-friction bookmarks and history in [[localStorage]] with JSON export dramatically lowers bounce rate
+- **Curated over exhaustive:** Quality metadata, install guides, and discipline tags matter more than raw link dumps`
+  },
+  {
+    id: "civitas-lens",
+    title: "Civitas Lens",
+    subtitle: "Voice-first, multilingual civic grievance reporting & municipal command platform",
+    category: ["Favourites", "Brand/Products", "Websites"],
+    thumbnail: "/images/projects/civitas-lens/civitas-main.webp",
+    images: [
+      "/images/projects/civitas-lens/civitas-main.webp",
+      "/images/projects/civitas-lens/cl1.webp"
+    ],
+    roles: ["Product Design", "Full Stack", "AI Pipeline"],
+    tools: ["Next.js", "Supabase", "Prisma", "Gemini AI", "Leaflet"],
+    timeline: "10 Days",
+    type: "Product",
+    socials: [
+      { platform: "GitHub", url: "https://github.com/Rey004/CivitasLens-V2" }
+    ],
+    liveLink: "https://civitaslens.netlify.app/",
+
+    problems: `Civic grievance portals force citizens into rigid, English-only forms — causing under-reporting, lost emotional urgency, and unorganized municipal queues.
+- [[Language Barrier]] for citizens speaking Indian regional languages or code-mixed Hinglish
+- [[Unstructured Triage]] making it hard for officers to spot spatial hotspots and SLA breach risks
+- [[Privacy Risks]] when sensitive reports expose citizen identities across webhooks and officer views`,
+
+    solutions: `[[Civitas Lens]] lets citizens speak or type naturally in any Indian language while generating structured, authority-ready grievance briefs.
+## Dual Experience
+- **Citizen Portal (/report, /my-reports):** 6-step voice-first wizard with automatic language detection, GPS & photo attachment, side-by-side **Original Voice vs. Authority Brief**, and [[CL-YYYY-CIV-NNNNN]] tracking IDs
+- **Authority Console (/dashboard):** Spatial hotspot clustering ([[2+ reports]]), KPI trend charts, SLA breach prediction, and human-in-the-loop officer review
+
+## 5-Stage Agentic Pipeline
+| Stage | Component | Responsibility |
+| --- | --- | --- |
+| 1. Intake | [[Gemini / Ollama]] | Language, category, tone & urgency extraction |
+| 2. RAG | [[Similarity Search]] | Matches historical grievances & patterns |
+| 3. Policy Gate | [[Privacy & Rules]] | Flags sensitive cases & scrubs PII for identity-hiding |
+| 4. Decision | [[SLA Engine]] | Assigns due dates & breach risk scores |
+| 5. Action | [[Prisma + Supabase]] | Transactional DB write, AuditLog & clustering |`,
+
+    learnings: `## Key Takeaways
+- **Human-in-the-loop AI:** Sensitive or low-confidence cases must never auto-close — strict policy gates keep civic systems trustworthy
+- **Observability matters:** Instrumenting the 5-stage pipeline with [[Langfuse]] & [[OpenTelemetry]] makes multi-agent debugging deterministic
+- **Security by default:** Server-verified [[Supabase Auth]] roles (app_metadata.role) and strict PII masking protect vulnerable reporters`
+  },
+  {
     id: "repostory",
     title: "RepoStory",
     subtitle: "Turn your GitHub repository stats into beautiful developer story cards",

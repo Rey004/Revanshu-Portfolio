@@ -25,8 +25,8 @@ const zenDots = Zen_Dots({
 });
 
 export const metadata = {
-  title: "Revanshu | Portfolio",
-  description: "I do web design, development & visuals for modern brands and creators.",
+  title: "Revanshu | Product Builder",
+  description: "Product builder crafting & shipping web apps, developer tools, and interactive digital products.",
   icons: {
     icon: "/images/fav.webp",
   },

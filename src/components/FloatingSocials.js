@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 export default function FloatingSocials() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef(null);
 
@@ -19,7 +21,11 @@ export default function FloatingSocials() {
       document.addEventListener("touchstart", handleClickOutside);
     }
 
-    return () => {
+    if (pathname?.startsWith("/links")) {
+    return null;
+  }
+
+  return () => {
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("touchstart", handleClickOutside);
     };
@@ -73,8 +79,24 @@ export default function FloatingSocials() {
           <polyline points="22,6 12,13 2,6"></polyline>
         </svg>
       )
+    },
+    {
+      label: "Buy Me a Coffee",
+      href: "https://buymeacoffee.com/revanshu",
+      icon: (
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+          <line strokeLinecap="round" x1="6" y1="1" x2="6" y2="4" />
+          <line strokeLinecap="round" x1="10" y1="1" x2="10" y2="4" />
+          <line strokeLinecap="round" x1="14" y1="1" x2="14" y2="4" />
+        </svg>
+      )
     }
   ];
+
+  if (pathname?.startsWith("/links")) {
+    return null;
+  }
 
   return (
     <div

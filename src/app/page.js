@@ -65,32 +65,27 @@ export default function Home() {
 
       {/* Hero Content */}
       <section className="relative top-[-80px] z-30 flex flex-col items-center justify-center min-h-screen px-4 md:px-6 text-center">
-        {/* Greeting */}
-        <p className="text-white text-base md:text-md font-bold mb-3 md:mb-4">
-          Hey There, I&apos;m Revanshu 👋
-        </p>
-
         {/* Main Heading */}
         <h1 className="font-zen-dots text-[1.5rem] md:text-3xl lg:text-5xl bg-linear-to-r from-[#999999] via-white to-[#999999] bg-clip-text text-transparent mb-4 md:mb-6 leading-tight">
-          Designer. Developer. Builder.
+          I Build &amp; Ship Products.
         </h1>
 
         {/* Subheading */}
         <p className="text-[#b1b1b1] text-xs md:text-xs lg:text-base max-w-[280px] md:max-w-md lg:max-w-xl mb-8 md:mb-10">
-          I do web design, development & visuals for modern brands and creators.
+          Product builder crafting &amp; shipping web apps, developer tools, and digital experiences from 0 to live.
         </p>
 
         {/* Buttons */}
-        <div className="flex flex-col md:flex-row items-center justify-center gap-3 md:gap-4 sm:">
+        <div className="flex flex-row items-center justify-center gap-3 md:gap-4">
           {/* View More Button */}
           <Link
             href="/work"
-            className="flex items-center gap-2 md:gap-3 bg-black border border-[#4d4d4d] rounded-full px-5 md:px-6 py-2.5 md:py-3 hover:border-[#6d6d6d] transition-all duration-300 group"
+            className="flex items-center gap-2 md:gap-2.5 bg-black border border-[#4d4d4d] rounded-full px-4 md:px-5 py-1.5 md:py-2 hover:border-[#6d6d6d] transition-all duration-300 group"
           >
-            <span className="text-[#cecece] text-xs md:text-2xs font-medium">View Work</span>
-            <div className="w-6 md:w-7 h-6 md:h-7 bg-[#d9d9d9] rounded-full flex items-center justify-center group-hover:bg-white transition-colors">
+            <span className="text-[#cecece] text-xs font-medium">View Work</span>
+            <div className="w-5 md:w-6 h-5 md:h-6 bg-[#d9d9d9] rounded-full flex items-center justify-center group-hover:bg-white transition-colors">
               <svg
-                className="w-2.5 md:w-3 h-2.5 md:h-3 text-black transition-transform duration-300 -rotate-45 group-hover:rotate-45"
+                className="w-2.5 h-2.5 text-black transition-transform duration-300 -rotate-45 group-hover:rotate-45"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -108,10 +103,124 @@ export default function Home() {
           {/* About Me Button */}
           <Link
             href="/about"
-            className="bg-[#d9d9d9] text-black text-xs md:text-2xs font-semibold px-5 md:px-6 py-2.5 md:py-3 hover:bg-white transition-colors"
+            className="bg-[#d9d9d9] text-black text-xs font-semibold px-4 md:px-5 py-2 md:py-2.5 hover:bg-white transition-colors"
           >
             About Me
           </Link>
+        </div>
+
+        {/* Subtle Shipped & Live Products Dock */}
+        <div className="mt-6 md:mt-8 flex flex-col items-center gap-2.5 md:gap-3">
+          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 md:gap-2.5 px-2.5 py-1.5 md:px-3.5 md:py-2 rounded-full bg-[#0a0a0a]/80 backdrop-blur-md border border-[#262626] hover:border-[#3d3d3d] transition-colors">
+            <span className="flex items-center gap-1 md:gap-1.5 pl-0.5 md:pl-1 text-[9px] md:text-[10px] uppercase tracking-[0.12em] md:tracking-[0.16em] text-[#888] font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              Shipped
+            </span>
+
+            <span className="h-3 md:h-4 w-px bg-[#262626]" />
+
+            <div className="flex items-center justify-center gap-1 md:gap-2">
+              <a
+                href="https://uidex.site"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/prod inline-flex items-center gap-1 md:gap-2 px-2 py-1 md:px-3 md:py-1.5 rounded-full bg-[#141414] hover:bg-[#1f1f1f] border border-[#282828] hover:border-[#4d4d4d] transition-all duration-200"
+                title="UIDex — Live at uidex.site"
+              >
+                <Image
+                  src="/images/products/uidex-logo.webp"
+                  alt="UIDex Logo"
+                  width={24}
+                  height={24}
+                  className="w-3.5 h-3.5 md:w-6 md:h-6 rounded-sm object-contain"
+                />
+                <span className="text-[10px] md:text-xs font-medium text-[#cfcfcf] group-hover/prod:text-white transition-colors">
+                  UIDex
+                </span>
+                <svg
+                  className="hidden sm:block w-2.5 h-2.5 text-[#666] group-hover/prod:text-white group-hover/prod:translate-x-0.5 group-hover/prod:-translate-y-0.5 transition-all"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </a>
+
+              <a
+                href="https://chromewebstore.google.com/detail/dinodash-interactive-new/biplgpkmcbidebfejmdkgppgifjpdggi?hl=en&authuser=0"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/prod inline-flex items-center gap-1 md:gap-2 px-2 py-1 md:px-3 md:py-1.5 rounded-full bg-[#141414] hover:bg-[#1f1f1f] border border-[#282828] hover:border-[#4d4d4d] transition-all duration-200"
+                title="DinoDash — Live on Chrome Web Store"
+              >
+                <Image
+                  src="/images/products/dinodash-logo.webp"
+                  alt="DinoDash Logo"
+                  width={24}
+                  height={24}
+                  className="w-3.5 h-3.5 md:w-6 md:h-6 rounded-sm object-contain"
+                />
+                <span className="text-[10px] md:text-xs font-medium text-[#cfcfcf] group-hover/prod:text-white transition-colors">
+                  DinoDash
+                </span>
+                <svg
+                  className="hidden sm:block w-2.5 h-2.5 text-[#666] group-hover/prod:text-white group-hover/prod:translate-x-0.5 group-hover/prod:-translate-y-0.5 transition-all"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </a>
+
+              <a
+                href="https://use-repostory.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/prod inline-flex items-center gap-1 md:gap-2 px-2 py-1 md:px-3 md:py-1.5 rounded-full bg-[#141414] hover:bg-[#1f1f1f] border border-[#282828] hover:border-[#4d4d4d] transition-all duration-200"
+                title="RepoStory — Live at use-repostory.vercel.app"
+              >
+                <Image
+                  src="/images/products/repostory-logo.webp"
+                  alt="RepoStory Logo"
+                  width={24}
+                  height={24}
+                  className="w-3.5 h-3.5 md:w-6 md:h-6 rounded-sm object-contain"
+                />
+                <span className="text-[10px] md:text-xs font-medium text-[#cfcfcf] group-hover/prod:text-white transition-colors">
+                  RepoStory
+                </span>
+                <svg
+                  className="hidden sm:block w-2.5 h-2.5 text-[#666] group-hover/prod:text-white group-hover/prod:translate-x-0.5 group-hover/prod:-translate-y-0.5 transition-all"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          {/* Subtle Buy Me a Coffee Pill */}
+          <a
+            href="https://buymeacoffee.com/revanshu"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#111]/80 hover:bg-[#1c1c1c] border border-[#2a2a2a] hover:border-[#555] text-[11px] font-medium text-[#9a9a9a] hover:text-white transition-all duration-200"
+          >
+            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+              <line strokeLinecap="round" x1="6" y1="1" x2="6" y2="4" />
+              <line strokeLinecap="round" x1="10" y1="1" x2="10" y2="4" />
+              <line strokeLinecap="round" x1="14" y1="1" x2="14" y2="4" />
+            </svg>
+            <span>Buy Me a Coffee</span>
+          </a>
         </div>
       </section>
     </main>
