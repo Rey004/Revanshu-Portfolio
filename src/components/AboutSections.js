@@ -289,7 +289,108 @@ export default function AboutSections() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Mobile Accordion Layout */}
+        <div className="lg:hidden space-y-3">
+          {experiences.map((exp, index) => {
+            const isSelected = exp.id === activeExpId;
+            return (
+              <div
+                key={exp.id}
+                className={`rounded-xl border transition-all duration-300 overflow-hidden ${
+                  isSelected
+                    ? "bg-[#111] border-[#666]"
+                    : "bg-[#0a0a0a] border-[#262626]"
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setActiveExpId(isSelected ? "" : exp.id)}
+                  className="w-full text-left p-4 flex items-start justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <span className="text-[11px] font-mono text-[#888]">
+                        0{index + 1} · {exp.period}
+                      </span>
+                      <span
+                        className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full border ${
+                          isSelected
+                            ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+                            : "border-[#333] bg-[#141414] text-[#888]"
+                        }`}
+                      >
+                        {exp.status}
+                      </span>
+                    </div>
+                    <h3 className={`font-semibold text-base ${isSelected ? "text-white" : "text-[#cfcfcf]"}`}>
+                      {exp.role}
+                    </h3>
+                    <p className="text-xs text-[#8e8e8e] mt-0.5">{exp.org}</p>
+                  </div>
+
+                  <svg
+                    className={`w-4 h-4 text-[#888] shrink-0 mt-1 transition-transform duration-300 ${
+                      isSelected ? "rotate-180 text-white" : ""
+                    }`}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+
+                <div
+                  className={`grid transition-all duration-300 ease-in-out ${
+                    isSelected ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-4 pb-5 pt-3 border-t border-[#222] space-y-4">
+                      <p className="text-[#777] text-xs font-mono">
+                        {exp.location} · {exp.duration}
+                      </p>
+
+                      {exp.previousRole && (
+                        <div className="px-3 py-2 rounded-lg bg-[#161616] border border-[#262626] text-xs font-mono text-[#a3a3a3]">
+                          ↳ {exp.previousRole}
+                        </div>
+                      )}
+
+                      <p className="text-[#b8b8b8] text-xs leading-relaxed">
+                        {exp.summary}
+                      </p>
+
+                      <ul className="space-y-2">
+                        {exp.highlights.map((item, i) => (
+                          <li key={i} className="flex items-start gap-2.5 text-xs text-[#a8a8a8] leading-relaxed">
+                            <span className="text-[#ff4343] font-mono text-[10px] mt-0.5 shrink-0">▸</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="pt-2 flex flex-wrap gap-1.5">
+                        {exp.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#161616] border border-[#2a2a2a] text-[#d3d3d3]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Desktop Split Timeline + Inspector */}
+        <div className="hidden lg:grid grid-cols-12 gap-6 items-start">
           {/* Left: Interactive Timeline Selector */}
           <div className="lg:col-span-5 space-y-3 relative">
             {/* Vertical timeline rail */}

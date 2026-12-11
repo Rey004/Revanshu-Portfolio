@@ -100,12 +100,16 @@ export default function FloatingSocials() {
 
   return (
     <div
-      className="fixed bottom-6 right-6 lg:hidden flex flex-col-reverse items-center z-40"
+      className="fixed bottom-6 right-6 lg:hidden flex flex-col-reverse items-center z-[60]"
       ref={containerRef}
     >
       {/* Circle Toggle Button */}
       <button
-        onClick={() => setIsOpen(!isOpen)}
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          setIsOpen((prev) => !prev);
+        }}
         className="w-12 h-12 rounded-full bg-[#161616]/90 backdrop-blur-md border border-white/10 text-white flex items-center justify-center shadow-lg hover:border-white/30 transition-all duration-300 active:scale-95 z-10"
         aria-label="Toggle socials"
       >
