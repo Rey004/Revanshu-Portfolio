@@ -25,10 +25,30 @@ const zenDots = Zen_Dots({
 });
 
 export const metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://revanshu.vercel.app"),
   title: "Revanshu | Product Builder",
   description: "Product builder crafting & shipping web apps, developer tools, and interactive digital products.",
   icons: {
     icon: "/images/fav.webp",
+  },
+  openGraph: {
+    type: "website",
+    title: "Revanshu | Product Builder",
+    description: "Product builder crafting & shipping web apps, developer tools, and interactive digital products.",
+    images: [
+      {
+        url: "/images/twitter-header.webp",
+        width: 1200,
+        height: 630,
+        alt: "Revanshu — Product Builder",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Revanshu | Product Builder",
+    description: "Product builder crafting & shipping web apps, developer tools, and interactive digital products.",
+    images: ["/images/twitter-header.webp"],
   },
 };
 
